@@ -4,13 +4,13 @@
    ================================================================ */
 const CONFIG = {
   groom: {
-    name: "Falah Kharisma",
+    name: "Falah Kharisma S.T.",
     coverName: "Falah",
     father: "Daud Adhi Suharto",
     mother: "Hartati"
   },
   bride: {
-    name: "Hasya Syabilla\nPutri Basae",
+    name: "Hasya Syabilla B.A. M.Ed.",
     coverName: "Hasya",
     father: "Hasbillah",
     mother: "Nur Syahidah"
@@ -19,6 +19,8 @@ const CONFIG = {
     // ISO 8601 format, include timezone offset for your region, e.g. Jakarta = +07:00
     dateTimeISO: "2027-01-10T09:00:00+07:00",
     displayDateTime: "Minggu, 10 Januari 2027\n09:00 - 13:00 WIB", // human-readable, e.g. "Sabtu, 12 Desember 2026 — 09:00 WIB"
+    displayTime: "09:00 - 13:00 WIB",
+    displayDate: "Minggu, 10 Januari 2027",
     title: "Akad Nikah & Resepsi",
     endDateTimeISO: "2027-01-10T13:00:00+07:00", // used for Calendar event end time
     venueName: "Sepiring Nusantara",
@@ -26,9 +28,9 @@ const CONFIG = {
     mapsQuery: "Sepiring Nusantara" // venue name/address as it should appear in a Google Maps search
   },
   gift: {
-    bank: "Krom Bank",
-    account: "770009707897",
-    name: "a.n Hasya Syabilla Putri Basae",
+    bank: "Bank BCA",
+    account: "1672552839",
+    name: "a.n Falah Kharisma",
     address: "Tamansari Persada, Cluster Taman Orchid Blok C6/12A Cibadak, Kec. Tanah Sareal, Kota Bogor, Jawa Barat 16166"
   },
   // Google Apps Script Web App URL (see google-apps-script.gs + README for setup)
@@ -54,6 +56,9 @@ document.getElementById('gift-bank').textContent = CONFIG.gift.bank;
 document.getElementById('gift-address').textContent = CONFIG.gift.address;
 document.getElementById('gift-account').textContent = CONFIG.gift.account;
 document.getElementById('gift-name').textContent = CONFIG.gift.name;
+document.getElementById('side-names').textContent = `${CONFIG.bride.coverName} & ${CONFIG.groom.coverName}`;
+document.getElementById('side-time').textContent = CONFIG.event.displayTime;
+document.getElementById('side-date').textContent = CONFIG.event.displayDate;
 
 /* ================================================================
    GUEST NAME FROM URL — e.g. invite.html?to=Ade+Fitriyani
