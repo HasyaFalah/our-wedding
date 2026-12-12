@@ -255,14 +255,33 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
    EVENT DETAILS
    ============================================================ */
 #event{ background: var(--ivory); }
+
 .event-card{
   border: 1px solid var(--line); border-radius: 4px; padding: 30px 24px; margin-bottom: 22px; text-align:center;
   background: var(--ivory-dim);
 }
 .event-card:last-child{ margin-bottom:0; }
-.event-card .kind{ font-family: var(--font-display); font-size: 30px; color: var(--gold); margin-bottom: 4px;}
-.event-card .datetime{ font-size: 15px; color: var(--ink); margin-bottom: 4px; font-weight:500; white-space: pre-line;}
-.event-card .venue-name{ font-size: 13px; color: var(--sage); margin-bottom: 18px; }
+
+.event-date{
+  font-size: 15px; font-weight: 500; color: var(--ink);
+  margin-bottom: 22px; letter-spacing: .03em; white-space: pre-line;
+}
+
+.event-sessions{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.event-session{ padding: 4px 10px; }
+.event-session + .event-session{ border-left: 1px solid var(--line); }
+
+.event-card .kind{ font-family: var(--font-display); font-size: 28px; color: var(--gold); margin-bottom: 4px; }
+.session-time{ font-size: 14px; color: var(--ink); margin: 2px 0 14px; letter-spacing: .04em; }
+
+.event-card .venue-name{
+  font-size: 13px; color: var(--sage);
+  margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--line);
+}
+
 .btn{
   display:inline-flex; align-items:center; gap:8px;
   font-family: var(--font-body); font-size: 12px; letter-spacing:.12em; text-transform:uppercase;
@@ -273,6 +292,7 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
 .btn:hover{ background: transparent; color: var(--gold-light); }
 .btn.btn-outline{ background: transparent; color: var(--ink); }
 .btn.btn-outline:hover{ background: var(--ink); color: var(--ivory); }
+.btn.btn-small{ padding: 9px 12px; font-size: 10px; }
 .btn-row{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
 
 /* ============================================================

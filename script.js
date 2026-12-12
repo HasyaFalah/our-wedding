@@ -21,11 +21,15 @@ const CONFIG = {
     displayDateTime: "Minggu, 10 Januari 2027\n09:00 - 13:00 WIB", // human-readable, e.g. "Sabtu, 12 Desember 2026 — 09:00 WIB"
     displayTime: "09:00 - 13:00 WIB",
     displayDate: "Minggu, 10 Januari 2027",
-    title: "Akad Nikah & Resepsi",
-    endDateTimeISO: "2027-01-10T13:00:00+07:00", // used for Calendar event end time
+    // title: "Akad Nikah & Resepsi",
+    // endDateTimeISO: "2027-01-10T13:00:00+07:00", // used for Calendar event end time
     venueName: "Sepiring Nusantara",
     venueAddress: "Jl. Raya Karadenan No.88, RT.03/RW.10, Karadenan, Kec. Cibinong, Kabupaten Bogor, Jawa Barat 16913", // full address used for Google Maps + Calendar description
-    mapsQuery: "Sepiring Nusantara" // venue name/address as it should appear in a Google Maps search
+    mapsQuery: "Sepiring Nusantara", // venue name/address as it should appear in a Google Maps search
+    sessions: [
+    { title: "Akad Nikah", startISO: "2027-01-10T09:00:00+07:00", endISO: "2027-01-10T10:00:00+07:00", displayTime: "09:00 - 10:00" },
+    { title: "Resepsi",    startISO: "2027-01-10T10:00:00+07:00", endISO: "2027-01-10T13:00:00+07:00", displayTime: "10:00 - 13:00" }
+  ]
   },
   gift: {
     bank: "Bank BCA",
@@ -49,8 +53,11 @@ document.querySelectorAll('.groom-father').forEach(el => el.textContent = CONFIG
 document.querySelectorAll('.groom-mother').forEach(el => el.textContent = CONFIG.groom.mother);
 document.querySelectorAll('.bride-father').forEach(el => el.textContent = CONFIG.bride.father);
 document.querySelectorAll('.bride-mother').forEach(el => el.textContent = CONFIG.bride.mother);
-document.getElementById('event-datetime-1').textContent = CONFIG.event.displayDateTime;
-document.getElementById('event-venue-1').textContent = CONFIG.event.venueName;
+document.getElementById('event-date').textContent = CONFIG.event.displayDateTime;
+document.getElementById('event-venue').textContent = CONFIG.event.venueName;
+CONFIG.event.sessions.forEach((s, i) => {
+  document.getElementById(`session-time-${i}`).textContent = s.displayTime + ' WIB';
+});
 document.getElementById('map-address').textContent = CONFIG.event.venueAddress;
 document.getElementById('gift-bank').textContent = CONFIG.gift.bank;
 document.getElementById('gift-address').textContent = CONFIG.gift.address;
@@ -152,20 +159,20 @@ function toGCalDate(isoString) {
   const d = new Date(isoString);
   return d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
 }
-document.getElementById('btn-calendar').addEventListener('click', () => {
-  const start = toGCalDate(CONFIG.event.dateTimeISO);
-  const end = toGCalDate(CONFIG.event.endDateTimeISO || CONFIG.event.dateTimeISO);
-  const title = `Pernikahan ${CONFIG.groom.name} & ${CONFIG.bride.name}`;
-  const details = `${CONFIG.event.title} — ${CONFIG.groom.name} & ${CONFIG.bride.name}\n${CONFIG.event.venueAddress}`;
-  const location = CONFIG.event.venueAddress;
+document.querySelectorAll('.js-calendar').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const s = CONFIG.event.sessions[btn.dataset.session];
+    const title = `${s.title} ${CONFIG.bride.coverName} & ${CONFIG.groom.coverName}`;
+    const details = `${s.title} — ${CONFIG.bride.coverName} & ${CONFIG.groom.coverName}\n${CONFIG.event.venueAddress}`;
 
-  const gcalURL = `https://calendar.google.com/calendar/render?action=TEMPLATE` +
-    `&text=${encodeURIComponent(title)}` +
-    `&dates=${start}/${end}` +
-    `&details=${encodeURIComponent(details)}` +
-    `&location=${encodeURIComponent(location)}`;
+    const gcalURL = `https://calendar.google.com/calendar/render?action=TEMPLATE` +
+      `&text=${encodeURIComponent(title)}` +
+      `&dates=${toGCalDate(s.startISO)}/${toGCalDate(s.endISO)}` +
+      `&details=${encodeURIComponent(details)}` +
+      `&location=${encodeURIComponent(CONFIG.event.venueAddress)}`;
 
-  window.open(gcalURL, '_blank');
+    window.open(gcalURL, '_blank');
+  });
 });
 
 /* ================================================================
