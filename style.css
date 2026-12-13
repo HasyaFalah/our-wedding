@@ -142,7 +142,13 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
     color: var(--ivory);
   }
   .side-eyebrow{ font-size: 12px; letter-spacing: .4em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 20px; }
-  .side-names{ font-family: var(--font-display); font-size: 56px; line-height: 1.15; }
+  .side-names{
+  font-family: var(--font-cover);   /* Playwrite HR */
+  font-weight: 300;
+  font-size: 40px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
   .side-date{ margin-top: 22px; font-size: 13px; letter-spacing: .25em; text-transform: uppercase; color: var(--blush); }
 
   #app{ margin-left: auto; margin-right: 0; }          /* invitation sits on the right */
@@ -182,11 +188,10 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
 .cover-names .name{ font-size: 52px; line-height:1; color: var(--ink); letter-spacing: 0.01em;}
 .cover-names .name{ white-space: pre-line; }
 .cover-names .name{
-  font-family: var(--font-cover);
-  font-weight: 300;
-  font-size: 50px;
-  line-height: 1.5;
-  letter-spacing: 0;
+  font-family: var(--font-display);
+  font-size: 52px;
+  line-height: 1;
+  letter-spacing: 0.01em;
   white-space: pre-line;
 }
 .cover-amp{ font-family: var(--font-cover); font-size: 46px; color: var(--gold); margin: 8px 0; }
