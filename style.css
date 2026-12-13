@@ -146,9 +146,10 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
   .side-names{
   font-family: var(--font-cover);   /* Playwrite HR */
   font-weight: 300;
-  font-size: 40px;
+  font-size: 34px;
   line-height: 1.5;
-  letter-spacing: 0;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
   .side-date{ margin-top: 22px; font-size: 13px; letter-spacing: .25em; text-transform: uppercase; color: var(--blush); }
 
@@ -193,6 +194,7 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
   font-size: 44px;
   line-height: 1.15;
   letter-spacing: 0.02em;
+  text-transform: none;
   white-space: pre-line;
 }
 .cover-amp{ font-family: var(--font-cover); font-size: 46px; color: var(--gold); margin: 8px 0; }
