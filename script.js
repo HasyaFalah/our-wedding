@@ -5,13 +5,13 @@
 const CONFIG = {
   groom: {
     name: "Falah Kharisma S.T.",
-    coverName: "Falah",
+    coverName: "FALAH",
     father: "Daud Adhi Suharto",
     mother: "Hartati"
   },
   bride: {
     name: "Hasya Syabilla B.A. M.Ed.",
-    coverName: "Hasya",
+    coverName: "HASYA",
     father: "Hasbillah",
     mother: "Nur Syahidah"
   },
