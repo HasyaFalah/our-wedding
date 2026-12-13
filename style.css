@@ -17,6 +17,7 @@
   --font-body:    'Jost', sans-serif;
   --font-script:  'Mrs Saint Delafield', cursive;
   --font-cover: 'Playwrite HR', cursive;
+   --font-jua: 'Jua', sans-serif;
 
   --container: 480px; /* mobile-first "card" width, centers on desktop */
 }
@@ -188,10 +189,10 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
 .cover-names .name{ font-size: 52px; line-height:1; color: var(--ink); letter-spacing: 0.01em;}
 .cover-names .name{ white-space: pre-line; }
 .cover-names .name{
-  font-family: var(--font-display);
-  font-size: 52px;
-  line-height: 1;
-  letter-spacing: 0.01em;
+  font-family: var(--font-jua);
+  font-size: 44px;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
   white-space: pre-line;
 }
 .cover-amp{ font-family: var(--font-cover); font-size: 46px; color: var(--gold); margin: 8px 0; }
