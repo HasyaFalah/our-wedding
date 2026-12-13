@@ -65,7 +65,7 @@ document.getElementById('gift-bank').textContent = CONFIG.gift.bank;
 document.getElementById('gift-address').textContent = CONFIG.gift.address;
 document.getElementById('gift-account').textContent = CONFIG.gift.account;
 document.getElementById('gift-name').textContent = CONFIG.gift.name;
-document.getElementById('side-names').textContent = `${CONFIG.bride.coverName} & ${CONFIG.groom.coverName}`;
+document.getElementById('side-names').textContent = `${CONFIG.bride.sideName} & ${CONFIG.groom.sideName}`;
 document.getElementById('side-time').textContent = CONFIG.event.displayTime;
 document.getElementById('side-date').textContent = CONFIG.event.displayDate;
 
