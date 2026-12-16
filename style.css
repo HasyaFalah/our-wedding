@@ -301,6 +301,10 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
 }
 #bride-block .name-cat{ left: -120px; }    /* cut off by the left edge of the page */
 #groom-block .name-cat{ right: -120px; }   /* cut off by the right edge of the page */
+@media (max-width: 420px){
+  #bride-block .name-cat{ left: -100px; }
+  #groom-block .name-cat{ right: -100px; }
+}
 .cover-names .name{ position: relative; z-index: 1; }
 .cover-names .name{ position: relative; z-index: 1; }   /* keeps the names above the cats */
 .cover-names .name{
