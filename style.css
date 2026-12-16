@@ -436,14 +436,14 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
 .couple-bg{
   position: absolute;
   left: -5px; bottom: 0;
-  width: 250px; height: auto;
+  width: 300px; height: auto;
   z-index: 0;
   pointer-events: none;
   user-select: none;
 }
 /* .reveal.is-visible would force opacity 1, so set the soft value with higher specificity */
 .couple-bg.reveal{ opacity: 0; }
-.couple-bg.reveal.is-visible{ opacity: .3; }
+.couple-bg.reveal.is-visible{ opacity: .4; }
 
 /* keep the content above the background picture */
 #couple > *:not(.couple-bg):not(.walking-cat){ position: relative; z-index: 1; }
