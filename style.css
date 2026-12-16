@@ -214,7 +214,7 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
   opacity: 0;
 }
 #collage.play .walking-cat{
-  animation: catWalk 8s linear 3.4s both;
+  animation: catWalk 10s linear 3.4s both;
 }
 @keyframes catWalk{
   0%{   left: -90px; opacity: 1; }
@@ -371,7 +371,7 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
   opacity: 0;
   transform: scaleX(-1);
 }
-#cover.play .walking-cat-rtl{ animation: catWalkBack 8s linear 3.6s both; }
+#cover.play .walking-cat-rtl{ animation: catWalkBack 10s linear 3.6s both; }
 @keyframes catWalkBack{
   0%{   left: 100%;  opacity: 1; }
   100%{ left: -90px; opacity: 1; }
@@ -409,6 +409,12 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
 .person h3{ font-size: 30px; margin-bottom: 6px; white-space: pre-line;}
 .person .parents{ font-size: 13px; color: var(--sage); font-weight:400; letter-spacing:.02em; }
 
+@media (max-width: 420px){
+  .person{ margin-bottom: 40px; }
+  .person h3{ font-size: 24px; }
+  .person .parents{ font-size: 12px; }
+}
+
 /* ---- couple transition ---- */
 #groom-person{ margin-bottom: 0; }   /* the cat is now the last child, so .person:last-child no longer applies */
 
@@ -424,7 +430,7 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
 #couple.play .wreath-divider{ animation: ampPop .9s cubic-bezier(.22,1.4,.36,1) 2.1s both; }
 
 /* walking cat: left to right, same speed as the collage */
-#couple.play .walking-cat{ animation: catWalk 8s linear 2.9s both; }
+#couple.play .walking-cat{ animation: catWalk 10s linear 2.9s both; }
 
 @media (prefers-reduced-motion: reduce){
   #couple .eyebrow, .couple-intro, #couple .person, #couple .wreath-divider{ opacity: 1; }
