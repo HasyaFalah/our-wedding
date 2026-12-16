@@ -84,7 +84,7 @@ if (guestName) {
 document.getElementById('open-invitation').addEventListener('click', () => {
   document.getElementById('gate').classList.add('hidden');
   document.body.classList.add('is-open');
-  syncCollage();
+  playSections.forEach(syncPlay);
   document.body.style.overflow = 'auto';
   const audio = document.getElementById('bg-music');
   audio.play().then(() => {
@@ -123,14 +123,28 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 revealEls.forEach(el => observer.observe(el));
 
-/* ---- collage: replay animation every time it comes into view ---- */
-const collageEl = document.getElementById('collage');
-let collageVisible = false;
+/* ---- replay section animations every time they come into view ---- */
+const playSections = [];
 
-function syncCollage() {
+function syncPlay(s) {
   const gateOpen = document.body.classList.contains('is-open');
-  collageEl.classList.toggle('play', collageVisible && gateOpen);
+  s.el.classList.toggle('play', s.visible && gateOpen);
 }
+
+function playOnView(id) {
+  const s = { el: document.getElementById(id), visible: false };
+  playSections.push(s);
+  new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.intersectionRatio >= 0.4) s.visible = true;       // mostly on screen: play
+      else if (entry.intersectionRatio === 0) s.visible = false;  // fully gone: reset
+      syncPlay(s);
+    });
+  }, { threshold: [0, 0.4] }).observe(s.el);
+}
+
+playOnView('collage');
+playOnView('cover');
 
 new IntersectionObserver((entries) => {
   entries.forEach(entry => {
