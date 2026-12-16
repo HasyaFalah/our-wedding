@@ -449,7 +449,7 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
 #couple > *:not(.couple-bg):not(.walking-cat){ position: relative; z-index: 1; }
 
 @media (max-width: 420px){
-  .couple-bg{ width: 150px; }
+  .couple-bg{ width: 200px; }
 }
 
 /* ============================================================
