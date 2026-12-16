@@ -3,7 +3,7 @@
    ============================================================ */
 :root{
   
-    --ink:        #4A1623;   /* deep burgundy */
+    --ink:        #4a1623;   /* deep burgundy */
     --ink-soft:   #5E2230;
     --ivory:      #F7EFE3;   /* warm beige paper */
     --ivory-dim:  #EBDDC9;   /* deeper beige for cards */
@@ -65,6 +65,8 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
 
 /* ==== PHOTO COLLAGE ==== */
 
+/* ==== PHOTO COLLAGE ==== */
+
 #collage{
   min-height: 100vh;
   display: flex; flex-direction: column;
@@ -81,21 +83,28 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
   width: min(78%, 320px, 40vh);
   aspect-ratio: 3 / 4;
   margin: 26px 0 30px;
-  opacity: 0;
-  animation: storyIn 1.2s ease .2s forwards;
 }
 .story-arch{
   position: relative;
   width: 100%; height: 100%;
   border-radius: 999px 999px 6px 6px;
   overflow: hidden;
+  background: linear-gradient(160deg, var(--blush), var(--ivory-dim));
   box-shadow: 0 18px 40px rgba(74,22,35,0.18);
   z-index: 1;
 }
 .story-arch img{
   width: 100%; height: 100%;
-  object-fit: cover; display: block;
-  animation: storyZoom 7s ease-out forwards;
+  display: block;
+}
+.cats-img{
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.us-img{
+  position: absolute; inset: 0;
+  object-fit: cover;
+  clip-path: circle(0% at 50% 62%);   /* hidden until its turn */
 }
 .story-art::before{              /* offset gold outline */
   content: '';
@@ -115,15 +124,104 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
 .collage-caption{
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 20px;
+  font-size: 18px;
   color: var(--gold);
 }
 
-@keyframes storyZoom{ from{ transform: scale(1.1); } to{ transform: scale(1); } }
-@keyframes storyIn{ from{ opacity:0; transform: translateY(18px); } to{ opacity:1; transform: none; } }
+/* ---- transition: plays whenever #collage has the .play class ---- */
+
+/* resting state (hidden), used before the first play and after scrolling away */
+#collage .eyebrow{ opacity: 0; }
+.story-arch{ clip-path: inset(100% -60px -60px -60px); }
+.story-art::before{ opacity: 0; }
+.story-art::after{ opacity: 0; }
+.collage-caption{ opacity: 0; }
+
+/* playing */
+#collage.play .eyebrow{        animation: eyebrowIn  .9s  cubic-bezier(.22,.8,.24,1) .5s  both; }
+#collage.play .story-arch{     animation: archReveal 1.1s cubic-bezier(.22,.8,.24,1) .65s both; }
+#collage.play .cats-img{ animation: imgSettle 1.5s cubic-bezier(.22,.8,.24,1) .65s both; }
+#collage.play .us-img{   animation: cartoonReveal 1.4s cubic-bezier(.22,.8,.24,1) 2.6s both; }
+#collage.play .story-art::before{ animation: outlineOut .9s cubic-bezier(.22,.8,.24,1) 1.3s both; }
+#collage.play .story-art::after{  animation: lineIn     .8s cubic-bezier(.22,.8,.24,1) 1.5s both; }
+#collage.play .collage-caption{ animation: captionIn .9s cubic-bezier(.22,.8,.24,1) 3.2s both; }
+
+@keyframes eyebrowIn{
+  from{ opacity: 0; letter-spacing: .7em; transform: translateY(10px); filter: blur(6px); }
+  to{   opacity: 1; letter-spacing: .35em; transform: none; filter: blur(0); }
+}
+@keyframes archReveal{
+  from{ clip-path: inset(100% -60px -60px -60px); }
+  to{   clip-path: inset(0 -60px -60px -60px); }
+}
+@keyframes imgSettle{
+  from{ transform: scale(1.3); filter: saturate(.5) brightness(1.1); }
+  to{   transform: scale(1);   filter: saturate(1) brightness(1); }
+}
+@keyframes outlineOut{
+  from{ inset: 0; opacity: 0; }
+  to{   inset: 10px -10px -10px 10px; opacity: 1; }
+}
+@keyframes lineIn{
+  from{ opacity: 0; }
+  to{   opacity: 1; }
+}
+@keyframes captionIn{
+  from{ opacity: 0; transform: translateY(16px); filter: blur(6px); }
+  to{   opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes cartoonReveal{
+  from{ clip-path: circle(0% at 50% 62%);   transform: scale(1.15); }
+  to{   clip-path: circle(100% at 50% 62%); transform: scale(1); }
+}
 
 @media (prefers-reduced-motion: reduce){
-  .story-arch img, .story-art{ animation: none; opacity: 1; }
+  #collage .eyebrow, .collage-caption, .story-art::before, .story-art::after{ opacity: 1; }
+  .story-arch{ clip-path: none; }
+  #collage.play .eyebrow, #collage.play .story-arch, #collage.play .story-arch img,
+  #collage.play .story-art::before, #collage.play .story-art::after, #collage.play .collage-caption{
+    animation: none;
+  }
+  .us-img{ clip-path: none; }
+  #collage.play .cats-img, #collage.play .us-img{ animation: none; }
+}
+
+/* ---- two cats: slide in from the right after the caption ---- */
+.collage-cats{
+  position: absolute;
+  top: 34px; right: 26px;
+  width: 140px;
+  z-index: 3; pointer-events: none;
+  opacity: 0;
+  transform: translateX(160%);
+}
+#collage.play .collage-cats{
+  animation: catsIn 1s cubic-bezier(.22,1.2,.36,1) 2.4s both;
+}
+@keyframes catsIn{
+  from{ opacity: 0; transform: translateX(160%); }
+  to{   opacity: 1; transform: none; }
+}
+
+/* ---- walking cat: crosses the bottom left to right, once per visit ---- */
+.walking-cat{
+  position: absolute;
+  left: -90px; bottom: 24px;
+  width: 70px;
+  z-index: 3; pointer-events: none;
+  opacity: 0;
+}
+#collage.play .walking-cat{
+  animation: catWalk 8s linear 3.4s both;
+}
+@keyframes catWalk{
+  0%{   left: -90px; opacity: 1; }
+  100%{ left: 100%;  opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .collage-cats{ opacity: 1; transform: none; }
+  .walking-cat{ display: none; }
 }
 
 /* ============================================================

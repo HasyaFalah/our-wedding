@@ -83,6 +83,8 @@ if (guestName) {
    ================================================================ */
 document.getElementById('open-invitation').addEventListener('click', () => {
   document.getElementById('gate').classList.add('hidden');
+  document.body.classList.add('is-open');
+  syncCollage();
   document.body.style.overflow = 'auto';
   const audio = document.getElementById('bg-music');
   audio.play().then(() => {
@@ -120,6 +122,23 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.15 });
 revealEls.forEach(el => observer.observe(el));
+
+/* ---- collage: replay animation every time it comes into view ---- */
+const collageEl = document.getElementById('collage');
+let collageVisible = false;
+
+function syncCollage() {
+  const gateOpen = document.body.classList.contains('is-open');
+  collageEl.classList.toggle('play', collageVisible && gateOpen);
+}
+
+new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.intersectionRatio >= 0.4) collageVisible = true;      // mostly on screen: play
+    else if (entry.intersectionRatio === 0) collageVisible = false; // fully gone: reset
+    syncCollage();
+  });
+}, { threshold: [0, 0.4] }).observe(collageEl);
 
 /* ================================================================
    COUNTDOWN TIMER
