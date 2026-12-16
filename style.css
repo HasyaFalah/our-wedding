@@ -412,7 +412,7 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
 @media (max-width: 420px){
   .person{ margin-bottom: 40px; }
   .person h3{ font-size: 24px; }
-  .person .parents{ font-size: 12px; }
+  .person .parents{ font-size: 11px; }
 }
 
 /* ---- couple transition ---- */
