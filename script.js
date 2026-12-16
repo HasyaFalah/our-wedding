@@ -145,14 +145,8 @@ function playOnView(id) {
 
 playOnView('collage');
 playOnView('cover');
+playOnView('couple', 0.25);
 
-new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.intersectionRatio >= 0.4) collageVisible = true;      // mostly on screen: play
-    else if (entry.intersectionRatio === 0) collageVisible = false; // fully gone: reset
-    syncCollage();
-  });
-}, { threshold: [0, 0.4] }).observe(collageEl);
 
 /* ================================================================
    COUNTDOWN TIMER

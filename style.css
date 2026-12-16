@@ -14,7 +14,8 @@
     --line:       rgba(169,129,74,0.35);
 
   --font-display: 'Cormorant Garamond', serif;
-  --font-body:    'Jost', sans-serif;
+  /* --font-body:    'Jost', sans-serif; */
+  --font-body: 'Playwrite DE Grund', cursive;
   --font-script:  'Mrs Saint Delafield', cursive;
   --font-cover: 'Playwrite HR', cursive;
    --font-jua: 'Jua', sans-serif;
@@ -45,14 +46,15 @@ body{
 section{ position: relative; padding: 88px 28px; overflow: hidden; }
 .eyebrow{
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 12px;
   letter-spacing: 0.35em;
   text-transform: uppercase;
   color: var(--gold);
   text-align: center;
   margin-bottom: 14px;
 }
-h1,h2,h3{ font-family: var(--font-display); font-weight: 500; color: var(--ink); }
+h1,h2{ font-family: var(--font-display); font-weight: 500; color: var(--ink); }
+h3{ font-family: var(--font-jua); font-weight: 500; color: var(--ink); }
 p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
 
 /* fade-in-on-scroll */
@@ -319,7 +321,7 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
 .cover-amp{ font-family: var(--font-cover); font-size: 46px; color: var(--gold); margin: 8px 0; }
 
 .cover-date{
-  font-family: var(--font-body); font-size:13px; letter-spacing:.25em; text-transform:uppercase; white-space: pre-line;
+  font-family: var(--font-body); font-size:11px; letter-spacing:.25em; text-transform:uppercase; white-space: pre-line;
   color: var(--ink-soft); margin-top: 22px; padding-top:18px; border-top: 1px solid var(--line); width: 90%;
 }
 .scroll-cue{
@@ -386,7 +388,7 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
    COUPLE SECTION
    ============================================================ */
 #couple{ background: var(--ivory); text-align:center; }
-.couple-intro{ max-width: 340px; margin: 0 auto 46px; text-align:center; }
+.couple-intro{ max-width: 340px; margin: 0 auto 46px; text-align:center; font-size: 14px; }
 
 .person{ margin-bottom: 56px; }
 .person:last-child{ margin-bottom: 0; }
@@ -407,13 +409,56 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
 .person h3{ font-size: 30px; margin-bottom: 6px; white-space: pre-line;}
 .person .parents{ font-size: 13px; color: var(--sage); font-weight:400; letter-spacing:.02em; }
 
+/* ---- couple transition ---- */
+#groom-person{ margin-bottom: 0; }   /* the cat is now the last child, so .person:last-child no longer applies */
+
+/* resting (hidden) state */
+#couple .eyebrow, .couple-intro,
+#couple .person, #couple .wreath-divider{ opacity: 0; }
+
+/* playing */
+#couple.play .eyebrow{ animation: captionIn 1s cubic-bezier(.22,.8,.24,1) .2s both; }
+#couple.play .couple-intro{ animation: captionIn 1s cubic-bezier(.22,.8,.24,1) .2s both; }
+#couple.play #bride-person{ animation: fromLeft 1.5s cubic-bezier(.22,1.1,.36,1) .8s both; }
+#couple.play #groom-person{ animation: fromRight 1.5s cubic-bezier(.22,1.1,.36,1) .8s both; }
+#couple.play .wreath-divider{ animation: ampPop .9s cubic-bezier(.22,1.4,.36,1) 2.1s both; }
+
+/* walking cat: left to right, same speed as the collage */
+#couple.play .walking-cat{ animation: catWalk 8s linear 2.9s both; }
+
+@media (prefers-reduced-motion: reduce){
+  #couple .eyebrow, .couple-intro, #couple .person, #couple .wreath-divider{ opacity: 1; }
+  #couple.play .eyebrow, #couple.play .couple-intro,
+  #couple.play .person, #couple.play .wreath-divider{ animation: none; }
+}
+
+/* ---- background cats (simple reveal, faint) ---- */
+.couple-bg{
+  position: absolute;
+  left: -5px; bottom: 0;
+  width: 250px; height: auto;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+/* .reveal.is-visible would force opacity 1, so set the soft value with higher specificity */
+.couple-bg.reveal{ opacity: 0; }
+.couple-bg.reveal.is-visible{ opacity: .3; }
+
+/* keep the content above the background picture */
+#couple > *:not(.couple-bg):not(.walking-cat){ position: relative; z-index: 1; }
+
+@media (max-width: 420px){
+  .couple-bg{ width: 150px; }
+}
+
 /* ============================================================
    COUNTDOWN
    ============================================================ */
 #countdown{ background: var(--ink); text-align:center; }
 #countdown .eyebrow{ color: var(--gold-light); }
 #countdown h2{ color: var(--ivory); margin-bottom: 8px; }
-#countdown p.sub{ color: var(--blush); max-width: 300px; margin: 0 auto 40px; }
+#countdown p.sub{ color: var(--blush); max-width: 300px; margin: 0 auto 40px; font-size: 14px; }
 
 .countdown-grid{ display:flex; justify-content:center; gap: 12px; }
 .cd-cell{
@@ -438,7 +483,7 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
 .event-card:last-child{ margin-bottom:0; }
 
 .event-date{
-  font-size: 15px; font-weight: 500; color: var(--ink);
+  font-size: 14px; font-weight: 500; color: var(--ink);
   margin-bottom: 22px; letter-spacing: .03em; white-space: pre-line;
 }
 
@@ -459,7 +504,7 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
 
 .btn{
   display:inline-flex; align-items:center; gap:8px;
-  font-family: var(--font-body); font-size: 12px; letter-spacing:.12em; text-transform:uppercase;
+  font-family: var(--font-body); font-size: 10px; letter-spacing:.12em; text-transform:uppercase;
   color: var(--ivory); background: var(--ink); border: 1px solid var(--ink);
   padding: 12px 22px; border-radius: 2px; text-decoration:none; cursor:pointer;
   transition: all .25s ease;
@@ -476,7 +521,7 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
 #map{ background: var(--ink); text-align:center; }
 #map .eyebrow{ color: var(--gold-light); }
 #map h2{ color: var(--ivory); }
-#map p{ color: var(--blush); max-width: 320px; margin: 10px auto 26px; }
+#map p{ color: var(--blush); max-width: 320px; margin: 10px auto 26px; font-size: 14px; }
 .map-frame{
   border: 1px solid rgba(216,190,140,0.3); border-radius: 6px; overflow:hidden; margin-bottom: 24px; height: 200px;
   background: repeating-linear-gradient(135deg, var(--ink-soft), var(--ink-soft) 10px, #3E1520 10px, #3E1520 20px);
@@ -492,7 +537,7 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
 form{ display:flex; flex-direction:column; gap: 16px; margin-top: 34px; }
 .field label{ display:block; font-size: 11px; letter-spacing:.15em; text-transform:uppercase; color: var(--sage); margin-bottom: 8px; }
 .field input, .field select, .field textarea{
-  width:100%; font-family: var(--font-body); font-size: 15px; color: var(--ink);
+  width:100%; font-family: var(--font-body); font-size: 12px; color: var(--ink);
   background: transparent; border: none; border-bottom: 1px solid var(--line);
   padding: 8px 2px; outline:none; transition: border-color .2s ease;
 }
@@ -530,13 +575,13 @@ form{ display:flex; flex-direction:column; gap: 16px; margin-top: 34px; }
 #gift{ background: var(--ink); text-align:center; }
 #gift .eyebrow{ color: var(--gold-light); }
 #gift h2{ color: var(--ivory); }
-#gift p.sub{ color: var(--blush); max-width: 300px; margin: 10px auto 34px; }
+#gift p.sub{ color: var(--blush); max-width: 300px; margin: 10px auto 34px; font-size: 14px; }
 .gift-card{
   border: 1px solid rgba(216,190,140,0.3); border-radius: 6px; padding: 26px 22px; margin-bottom:16px; text-align:left;
   background: var(--ink-soft);
 }
 .gift-card .gift-label{ font-size: 10px; letter-spacing:.2em; text-transform:uppercase; color: var(--gold-light); margin-bottom:8px; }
-.gift-card .gift-value{ font-size: 16px; color: var(--ivory); font-weight:400; word-break: break-word; }
+.gift-card .gift-value{ font-size: 14px; color: var(--ivory); font-weight:400; word-break: break-word; }
 .copy-btn{
   margin-top: 12px; background:none; border: 1px solid var(--gold); color: var(--gold-light);
   font-size: 11px; letter-spacing:.1em; text-transform:uppercase; padding: 7px 14px; border-radius:2px; cursor:pointer;
@@ -550,8 +595,8 @@ form{ display:flex; flex-direction:column; gap: 16px; margin-top: 34px; }
   background: var(--ivory);
 }
 #closing .wreath-divider svg{ width: 120px; }
-#closing .thanks-title{ font-size: 40px; margin: 14px 0 18px; }
-#closing p{ max-width: 300px; margin: 0 auto 30px; }
+#closing .thanks-title{ font-size: 30px; margin: 14px 0 18px; }
+#closing p{ max-width: 300px; margin: 0 auto 30px; font-size: 14px;}
 #closing .signoff{ font-family: var(--font-script); font-size: 34px; color: var(--gold); }
 
 /* ============================================================

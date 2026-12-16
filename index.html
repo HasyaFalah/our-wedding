@@ -14,7 +14,7 @@
      ============================================================ -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Mrs+Saint+Delafield&family=Playwrite+HR:wght@300;400&family=Jua&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Mrs+Saint+Delafield&family=Playwrite+HR:wght@300;400&family=Jua&family=Playwrite+DE+Grund:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
@@ -26,14 +26,14 @@
      OPENING GATE — reveals guest name from ?to= URL param
      ============================================================ -->
 <div id="gate">
-  <div class="gate-eyebrow">The Wedding Of</div>
+  <div class="eyebrow">The Wedding Of</div>
   <div class="gate-names">Hasya &amp; Falah</div>
   <div class="gate-guest">Kepada Yth. <span id="gate-guest-name">Bapak/Ibu/Saudara/i</span></div>
   <button class="btn" id="open-invitation">Buka Undangan</button>
 </div>
 
 <aside id="side-panel">
-  <div class="side-eyebrow">The Wedding Of</div>
+  <div class="eyebrow">The Wedding Of</div>
   <div class="side-names" id="side-names">XXX &amp; XXX</div>
   <div class="side-date" id="side-date">XXX</div>
   <div class="side-date" id="side-time">XXX</div>
@@ -89,7 +89,7 @@
   <!-- ============================================================
        2. BRIDE & GROOM
        ============================================================ -->
-  <section id="couple" class="reveal">
+  <section id="couple">
     <div class="eyebrow">Assalamu'alaikum Wr. Wb.</div>
     <!-- <h2 style="text-align:center; margin-bottom:10px;">Mempelai</h2> -->
     <p class="couple-intro">
@@ -97,11 +97,11 @@
       pernikahan putra-putri kami:
     </p>
 
-    <div class="person">
+    <div class="person" id="bride-person">
       <div class="portrait">
         <!-- Replace with: <img src="assets/bride.jpg" alt="Bride"> -->
         <!-- <span class="portrait-placeholder">Foto<br>Mempelai Wanita</span> -->
-         <img src="assets/Hasya.jpg" alt="Bride" style="object-position: 50% 20%;">
+         <img src="assets/Hasya Burgundy.png" alt="Bride" style="object-position: 50% 20%;">
       </div>
       <h3 id="bride-name">Hasya Syabilla Putri Basae</h3>
       <div class="parents">Putri dari Bapak <span class="bride-father">Hasbillah</span> &amp; Ibu <span class="bride-mother">Nur Syahidah</span></div>
@@ -115,15 +115,18 @@
       </svg>
     </div>
 
-    <div class="person">
+    <div class="person" id="groom-person">
       <div class="portrait">
         <!-- Replace with: <img src="assets/groom.jpg" alt="Groom"> -->
         <!-- <span class="portrait-placeholder">Foto<br>Mempelai Pria</span> -->
-         <img src="assets/Falah.jpg" alt="Groom" style="object-position: 50% 20%;">
+         <img src="assets/Falah Burgundy.png" alt="Groom" style="object-position: 50% 20%;">
       </div>
       <h3 id="groom-name">Falah Kharisma</h3>
       <div class="parents">Putra dari Bapak <span class="groom-father">Daud Adhi Suharto</span> &amp; Ibu <span class="groom-mother">Hartati</span></div>
     </div>
+
+    <img class="couple-bg reveal" src="assets/cats_pan.png" alt="">
+    <img class="walking-cat" src="assets/catwalking.gif" alt="">
   </section>
 
   <!-- ============================================================
@@ -153,7 +156,7 @@
 
       <div class="event-sessions">
         <div class="event-session">
-          <div class="kind">Akad Nikah</div>
+          <div class="kind">Akad</div>
           <div class="session-time" id="session-time-0">09:00 - 10:00</div>
           <button class="btn btn-outline btn-small js-calendar" data-session="0">+ Google Calendar</button>
         </div>
@@ -190,7 +193,7 @@
   <section id="rsvp" class="reveal">
     <div class="eyebrow">Konfirmasi Kehadiran</div>
     <!-- <h2 style="text-align:center;">RSVP</h2> -->
-    <p style="text-align:center; margin-top:10px;">Mohon konfirmasi kehadiran Anda sebelum hari pernikahan kami.</p>
+    <p style="text-align:center; margin-top:10px; font-size: 14px;">Mohon konfirmasi kehadiran Anda sebelum hari pernikahan kami.</p>
 
     <form id="rsvp-form">
       <div class="field">
