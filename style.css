@@ -476,6 +476,9 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
 #countdown .eyebrow{ color: var(--gold-light); }
 #countdown h2{ color: var(--ivory); margin-bottom: 8px; }
 #countdown p.sub{ color: var(--blush); max-width: 400px; margin: 0 auto 40px; font-size: 13px; }
+@media (max-width: 420px){
+  #countdown p.sub{ font-size: 11px; }
+}
 
 .countdown-grid{ display:flex; justify-content:center; gap: 12px; }
 .cd-cell{
@@ -567,7 +570,7 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
 .event-session + .event-session{ border-left: 1px solid var(--line); }
 
 .event-card .kind{ font-family: var(--font-display); font-size: 25px; color: var(--gold); margin-bottom: 4px; }
-.session-time{ font-size: 12px; color: var(--ink); margin: 2px 0 14px; letter-spacing: .04em; }
+.session-time{ font-size: 11px; color: var(--ink); margin: 2px 0 14px; letter-spacing: .04em; }
 
 .event-card .venue-name{
   font-size: 13px; color: var(--sage);
@@ -586,6 +589,89 @@ p{ line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
 .btn.btn-outline:hover{ background: var(--ink); color: var(--ivory); }
 .btn.btn-small{ padding: 9px 12px; font-size: 10px; }
 .btn-row{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+
+/* ---- peekaboo cats ---- */
+.event-wrap{ position: relative; }
+.event-card{ position: relative; z-index: 1; }   /* the card hides the lower part of the cats */
+
+.peek{
+  position: absolute;
+  width: 70px; height: auto;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+}
+.peek-top-left{
+  left: -12px;
+  bottom: calc(100% - 8px);        /* sits on the top edge, 8px tucked behind the card */
+  transform: translateY(110%);
+}
+.peek-bottom-right{
+  right: -12px;
+  top: calc(100% - 8px);           /* hangs from the bottom edge, 8px tucked behind the card */
+  transform: rotate(180deg) translateY(110%);
+}
+.peek-top-right{
+  right: -12px;
+  bottom: calc(100% - 8px);        /* sits on the top edge, 8px tucked behind the card */
+  transform: translateY(110%);
+}
+.peek-bottom-left{
+  left: -12px;
+  top: calc(100% - 8px);           /* hangs from the bottom edge, 8px tucked behind the card */
+  transform: rotate(180deg) translateY(110%);
+}
+
+/* ---- event transition ---- */
+
+/* resting (hidden) state */
+#event .eyebrow, .event-date, .event-card .venue-name, .event-session{ opacity: 0; }
+
+/* playing: text fades in, and the two sessions slide in at the same moment */
+#event.play .eyebrow,
+#event.play .event-date,
+#event.play .event-card .venue-name{ animation: fadeIn 1.2s ease .3s both; }
+
+#event.play #session-akad{    animation: fromLeft 1.5s cubic-bezier(.22,1.1,.36,1) .3s both; }
+#event.play #session-resepsi{ animation: fromRight 1.5s cubic-bezier(.22,1.1,.36,1) .3s both; }
+
+#event.play .peek-top-left{     animation: peekTopLoop    16s cubic-bezier(.22,1.2,.36,1) 2.2s infinite both; }
+#event.play .peek-bottom-right{ animation: peekBottomLoop 16s cubic-bezier(.22,1.2,.36,1) 6.2s infinite both; }
+#event.play .peek-top-right{    animation: peekTopLoop    16s cubic-bezier(.22,1.2,.36,1) 10.2s infinite both; }
+#event.play .peek-bottom-left{  animation: peekBottomLoop 16s cubic-bezier(.22,1.2,.36,1) 14.2s infinite both; }
+
+@keyframes peekTopLoop{
+  0%{ opacity: 0; transform: translateY(110%); }
+  5%{ opacity: 1; transform: none; }
+  19%{ opacity: 1; transform: none; }
+  24%, 100%{ opacity: 0; transform: translateY(110%); }
+}
+@keyframes peekBottomLoop{
+  0%{ opacity: 0; transform: rotate(180deg) translateY(110%); }
+  5%{ opacity: 1; transform: rotate(180deg); }
+  19%{ opacity: 1; transform: rotate(180deg); }
+  24%, 100%{ opacity: 0; transform: rotate(180deg) translateY(110%); }
+}
+
+@keyframes peekTop{
+  from{ opacity: 0; transform: translateY(110%); }
+  to{   opacity: 1; transform: none; }
+}
+@keyframes peekBottom{
+  from{ opacity: 0; transform: rotate(180deg) translateY(110%); }
+  to{   opacity: 1; transform: rotate(180deg); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  #event .eyebrow, .event-date, .event-card .venue-name, .event-session{ opacity: 1; }
+  .peek{ opacity: 1; }
+  .peek-top-left, .peek-top-right{ transform: none; }
+  .peek-bottom-right, .peek-bottom-left{ transform: rotate(180deg); }
+  #event.play .peek{ animation: none; }
+  #event.play .eyebrow, #event.play .event-date, #event.play .venue-name,
+  #event.play .event-session, #event.play .peek{ animation: none; }
+}
 
 /* ============================================================
    MAP
