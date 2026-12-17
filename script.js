@@ -146,6 +146,7 @@ function playOnView(id) {
 playOnView('collage');
 playOnView('cover');
 playOnView('couple', 0.25);
+playOnView('countdown', 0.3);
 
 
 /* ================================================================
